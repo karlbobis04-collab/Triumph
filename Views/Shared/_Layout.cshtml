@@ -1,0 +1,166 @@
+﻿
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetUrl(string SocialId)
+    {
+        var socials = await _context.Socials.ToListAsync();
+        var validtext = socials.Where(x => x.SocialId == SocialId).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.SocialUrl;
+        }
+        return returndata;
+    }
+
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+
+    public async Task<String> GetSupportUrl()
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var validurl = Webconfig.Where(x => x.Item == "Support_Url").FirstOrDefault();
+        string returndata = "";
+        if (validurl != null)
+        {
+            returndata = validurl.Content;
+        }
+        return returndata;
+    }
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link type="image/x-icon" rel="icon" href="./favicon.ico">
+     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/aos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/owl.theme.default.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/owl.carousel.css" asp-append-version="true" />
+    <link href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body>
+     @RenderBody()      
+    <footer class="bg_footer text-muted">
+        <div class="container pt-10 pb-3">
+            <div class="row">
+                <div class="col-md-4 mt-2">
+                    <h4 class="text-white">@await GetString("About_Us")</h4>
+                    <div class="br_red  mb-5"></div>
+                    <div>
+                        <p class="text-white font-15">@await GetString("Founded in 2005 by Managing Director David Reeves")</p>
+                    </div>
+                    <div>
+                        <a href="@await GetUrl("facebook")">
+                            <img src="~/icon/facebook.png" alt="">
+                        </a>                       
+                        <a href="@await GetUrl("intgram")">
+                            <img src="~/icon/intgram.png" alt="">
+                        </a>
+                        <a href="@await GetUrl("linkedin")">
+                            <img src="~/icon/linkedin.png" alt="">
+                        </a>                       
+                    </div>
+                </div>
+                <div class="col-md-2 mt-2">
+                    <h4 class="text-white">@await GetString("Quick Links")</h4>
+                    <div class="br_red  mb-5"></div>
+                    <ul>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index" class="text-white opacity-75 animation_link">@await GetString("Home")</a></li>
+                        <li><a asp-area="" asp-controller="service" asp-action="Index" class="text-white opacity-75 animation_link">@await GetString("services")</a></li>
+                        <li><a asp-area="" asp-controller="product" asp-action="Index" class="text-white opacity-75 animation_link">@await GetString("products")</a></li>
+                        <li><a asp-area="" asp-controller="news" asp-action="Index" class="text-white opacity-75 animation_link">@await GetString("News")</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mt-2">
+                    <h4 class="text-white">@await GetString("Quick Links")</h4>
+                    <div class="br_red  mb-5"></div>
+                    <ul>
+                        <li><a asp-controller="careers" asp-action="Index" class="text-white opacity-75">@await GetString("Careers")</a></li>
+                        <li><a asp-controller="about" asp-action="Index" class="text-white opacity-75">@await GetString("About")</a></li>
+                        <li><a asp-controller="contact" asp-action="Index" class="text-white opacity-75">@await GetString("Contact")</a></li>
+                        <li><a asp-controller="scholarships" asp-action="Index" class="text-white opacity-75">@await GetString("Scholarships")</a></li>
+                        <li><a target="_blank" href="@await GetSupportUrl()" class="text-white opacity-75">@await GetString("Supports")</a></li>
+                     
+                    </ul>
+                </div>
+                <div class="col-md-4 mt-2">
+                    <h4 class="text-white">@await GetString("Newsletter")</h4>
+                    <div class="br_red  mb-5"></div>
+                    <form asp-controller="home" asp-action="SendSubscribe" id="subscribe_form" method="post">
+                        <ul>
+                            <li>
+                                <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+                                <input type="hidden" name="Name" value="Client"/>
+                                <input type="email" name="Email" class="form-control text-white bg_transparent btn_custom" style="width:200px" placeholder="Email address" required>
+                            </li>
+                            <li>
+                                <button class="btn btn-danger mt-4 btn_custom" type="submit">@await GetString("Subscribe now")
+                                    <i class="fa fa-custom-blue fa-long-arrow-right"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-4">
+                <div class="col-md-12 text-center">
+                    <p class="text-white text-center opacity-75 font-15">Copyright &copy; @DateTime.Now.Year. @await GetString("All Rights Reserved")</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <input type="hidden" name="site_key" id="site_key" value="@await GetInfo("SiteKey")">
+    <div id="cookieBanner" class="bottom-banner">
+        <p class="text-white">We use cookies to improve your experience. Please choose:</p>
+        <div class="actions">
+            <button class="accept-btn" onclick="acceptCookies()">Accept All</button>
+            <button class="reject-btn" onclick="rejectCookies()">Reject</button>
+        </div>
+    </div>
+    <div id="loadingModal">
+        <div class="spinner"></div>
+    </div>
+    <button id="scrollTopBtn" class="btn btn-primary">↑</button>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/owl.carousel.min.js" asp-append-version="true"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+   
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/aos.js" asp-append-version="true"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=@await GetInfo("SiteKey")"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=@await GetInfo("GoogleCode")"></script>
+    <script src="~/js/script.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '@await GetInfo("GoogleCode")');
+    </script>
+</body>
+</html>

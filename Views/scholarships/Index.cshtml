@@ -1,0 +1,217 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using Triumph.TagHelpers
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetSupportUrl()
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var validurl = Webconfig.Where(x => x.Item == "Support_Url").FirstOrDefault();
+        string returndata = "";
+        if (validurl != null)
+        {
+            returndata = validurl.Content;
+        }
+        return returndata;
+    }
+}
+<title>Triumph Analytics</title>
+<meta name="description" content="">
+<section class="fixed-top">
+        <div class="bg_gradient">
+            <header>
+                <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark">
+                    <div class="container">
+                        <a class="navbar-brand pt-0"  asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/logo.png" style="height:60px"></a>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                            <ul class="navbar-nav flex-grow-1">
+                                <li class="nav-item ">
+                                    <a class="nav-link text-white @Html.IsActive("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">@await GetString("Home")</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white @Html.IsActive("service", "Index")" asp-area="" asp-controller="service" asp-action="Index">@await GetString("services")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("product", "Index")" asp-area="" asp-controller="product" asp-action="Index">@await GetString("products")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("news", "Index")" asp-area="" asp-controller="news" asp-action="Index">@await GetString("News")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("careers", "Index")" asp-area="" asp-controller="careers" asp-action="Index">@await GetString("Careers")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("about", "Index")" asp-area="" asp-controller="about" asp-action="Index">@await GetString("About")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("scholarships", "Index")" asp-area="" asp-controller="scholarships" asp-action="Index">@await GetString("Scholarships")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white @Html.IsActive("contact", "Index")" asp-area="" asp-controller="contact" asp-action="Index">@await GetString("Contact Us")</a>
+                                </li>
+                                <li class="nav-item">
+                                     <a class="nav-link text-white" target="_blank" href="@await GetSupportUrl()">@await GetString("Supports")</a>
+                                </li> 
+                            </ul>
+                        </div>
+                    <a class="btn btn-primary round" asp-controller="contact" asp-action="Index">Get Access <i class="fa fa-long-arrow-right custom-icon"></i></a>
+                    </div>
+                </nav>
+            </header>
+        </div>
+    </section>
+    <section class="breadcumb-area">
+        <div class="breadcumb-content">
+            <div class="container py-10">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-12 py-10 mt-5">
+                        <h2 class="text-white text-center">@await GetString("Scholarships")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container-fluid px-0">
+        <main role="main">
+            <section class="py-10">
+                <div class="container">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-md-5 my-2" data-aos="fade-down">
+                            <img src="~/img/group_bb.png" class="img-fluid">
+                        </div>
+                        <div class="col-md-7 my-2" data-aos="fade-left">
+                            <h1>
+                                Access Scholarships
+                            </h1>
+                            <div>
+                                <p class="mt-4">
+                                    Triumph Project Consulting invests in future leaders. This scholarship programme is geared towards secondary school students graduating from the Ellerslie School and Springer Memorial School in Barbados.
+                                </p>
+                                <p>Two (2) annual scholarships (one per school) are on offer, each in the amount of BB$1,000 and is targeting students who are most talented and economically deserving.</p>
+                                <p>Students must at minimum be accepted in a two-year college programme and interested in entrepreneurship and pursuing a career in business to qualify. In applying applicants must complete all sections of the application
+                                    to be considered.</p>
+                                 <p>Application Deadline is August 15th each year.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="about_us">
+                <div class="bg_grey">
+                    <div class="container py-10">
+                            <div class="row mt-5">
+                                <div class="offset-md-2 col-md-8">
+                                    <form asp-controller="scholarships" asp-action="annualMessage" id="annual_form"  method="post">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("first name")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="FirstName" placeholder="Enter First Name" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("last name")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="LastName" placeholder="Enter Last Name" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("School/college/university")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="SchoolCollegeUniversity" placeholder="Enter School/College/University" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Email Address")<span class="text-danger">*</span></label>
+                                                    <input type="email" name="Email" placeholder="Enter Email Address" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Parent/Guardian")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="ParentGuardian" placeholder="Enter Parent/Guardian" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("programme/discipline")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="ProgrammeDiscipline" placeholder="Enter programme/discipline" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("phone number")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="Phone" placeholder="Enter Phone Number" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("subject")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="Subject" placeholder="Enter Subject" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("entrance date")<span class="text-danger">*</span></label>
+                                                    <input type="date" name="EntranceDate" placeholder="Enter entrance date" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("expected graduation date")<span class="text-danger">*</span></label>
+                                                    <input type="date" name="ExpectedGraduationDate" placeholder="Enter expected graduation date" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Age")<span class="text-danger">*</span></label>
+                                                    <input type="number" name="Age" placeholder="Enter age" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Gender")<span class="text-danger">*</span></label>
+                                                    <input type="text" name="Gender" placeholder="Enter Gender" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("What are your plans for the future and why are you deserving of the award?")<span class="text-danger">*</span></label>
+                                                    <textarea name="Message" id="Message" cols="30" rows="4" maxlength ="2000" required placeholder="Write your future plans here and why you are deserving of this reward." class="form-control"></textarea>
+                                                    <small> 2,000 characters limit</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col-md-12 text-center">
+                                                <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+                                                <button class="btn btn-primary btn_custom" type="submit">@await GetString("Apply Online Now")
+                                                <i class="fa fa-custom fa-long-arrow-right"></i>
+                                            </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                            
+                    
+                </div>
+            </section>
+        </main>
+    </div>

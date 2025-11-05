@@ -1,0 +1,281 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetSupportUrl()
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var validurl = Webconfig.Where(x => x.Item == "Support_Url").FirstOrDefault();
+        string returndata = "";
+        if (validurl != null)
+        {
+            returndata = validurl.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Scholarships";
+}
+    <section class="breadcumb-area">
+        <div class="breadcumb-content">
+            <div class="container py-10">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-12 py-10 mt-5">
+                        <h2 class="text-white text-center">@await GetString("Scholarships")</h2>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container-fluid px-0">
+        <main role="main">
+            <section id="about_us">
+                <div class="bg_grey">
+                    <div class="container py-10">
+                        <div class="row">
+                            <div class="offset-md-3 col-md-6">
+                                <ul class="nav nav-tabs  nav-justified mb-3" id="ex1" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active" id="ex1-tab-1" data-toggle="tab" href="#ex1-tabs-1" role="tab" aria-controls="ex1-tabs-1" aria-selected="true">@await GetString("annual scholarships") </a
+                                    >
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a
+                                        class="nav-link"
+                                        id="ex1-tab-2"
+                                        data-toggle="tab"
+                                        href="#ex1-tabs-2"
+                                        role="tab"
+                                        aria-controls="ex1-tabs-2"
+                                        aria-selected="false"
+                                        >@await GetString("Triumph Project Consulting") </a>
+                                    </li>                           
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Tabs navs -->
+
+                        <!-- Tabs content -->
+                        <div class="tab-content" id="ex1-content">
+                            <div
+                                class="tab-pane fade show active"
+                                id="ex1-tabs-1"
+                                role="tabpanel"
+                                aria-labelledby="ex1-tab-1"
+                            >
+                               <div class="row">
+                                    <div class="offset-md-2 col-md-8 py-2 text-center">                                       
+                                        <div>
+                                            <p class="mt-4">
+                                                @await GetString("Students must at minimum be accepted")
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row mt-5">
+                                    <div class="offset-md-2 col-md-8">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("first name")</label>
+                                                    <input type="text" placeholder="enter First Name" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("last name")</label>
+                                                    <input type="text" placeholder="enter Last Name" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("School/college/university")</label>
+                                                    <input type="text" placeholder="enter School/College/University" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Email Address")</label>
+                                                    <input type="email" placeholder="Enter Email Address" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("phone number")</label>
+                                                    <input type="text" placeholder="enter Phone Number" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("programme/discipline")</label>
+                                                    <input type="text" placeholder="enter programme/discipline" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("phone number")</label>
+                                                    <input type="text" placeholder="enter Phone Number" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("subject")</label>
+                                                    <input type="text" placeholder="enter Subject" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("entrance date")</label>
+                                                    <input type="text" placeholder="enter entrance date" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("expected graduation date")</label>
+                                                    <input type="text" placeholder="enter expected graduation date" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Age")</label>
+                                                    <input type="text" placeholder="enter age" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Gender")</label>
+                                                    <input type="text" placeholder="enter Gender" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col-md-12 text-center">
+                                                <button class="btn btn-primary btn_custom" type="button">@await GetString("Apply Online Now")
+                                                <i class="fa fa-custom fa-long-arrow-right"></i>
+                                            </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="ex1-tabs-2" role="tabpanel" aria-labelledby="ex1-tab-2">
+                                <div class="row">
+                                    <div class="offset-md-2 col-md-8 py-2 text-center">                                        
+                                        <div>
+                                            <p class="mt-4">
+                                                @await GetString("Triumph Project Consulting Invests In Future")
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row mt-5">
+                                    <div class="offset-md-2 col-md-8">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("first name")</label>
+                                                    <input type="text" placeholder="enter First Name" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("last name")</label>
+                                                    <input type="text" placeholder="enter Last Name" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("School/college/university")</label>
+                                                    <input type="text" placeholder="enter School/College/University" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("email address")</label>
+                                                    <input type="email" placeholder="Enter Email Address" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("phone number")</label>
+                                                    <input type="text" placeholder="enter Phone Number" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("programme/discipline")</label>
+                                                    <input type="text" placeholder="enter programme/discipline" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("phone number")</label>
+                                                    <input type="text" placeholder="enter Phone Number" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("subject")</label>
+                                                    <input type="text" placeholder="enter Subject" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("entrance date")</label>
+                                                    <input type="text" placeholder="enter entrance date" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("expected graduation date")</label>
+                                                    <input type="text" placeholder="enter expected graduation date" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Age")</label>
+                                                    <input type="text" placeholder="enter age" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="">@await GetString("Gender")</label>
+                                                    <input type="text" placeholder="enter Gender" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col-md-12 text-center">
+                                                <button class="btn btn-primary btn_custom" type="button">@await GetString("Apply Online Now")
+                                                <i class="fa fa-custom fa-long-arrow-right"></i>
+                                            </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                       
+                        
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>

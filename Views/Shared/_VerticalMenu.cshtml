@@ -1,0 +1,91 @@
+﻿@using Triumph.TagHelpers
+<div class="vertical-menu">
+
+                <!-- LOGO -->
+    <div class="navbar-brand-box">
+        <a href="/home" class="logo logo-dark">
+            <span class="logo-sm">
+                <img src="~/img/logo-sm.png" alt="" height="25">
+            </span>
+            <span class="logo-lg">
+                <img src="~/img/trans_logo.png" alt="" height="45">
+            </span>
+        </a>        
+    </div>
+
+    <button type="button" class="btn btn-sm px-3 font-size-16 header-item waves-effect vertical-menu-btn">
+        <i class="fa fa-fw fa-bars"></i>
+    </button>
+
+    <div data-simplebar class="sidebar-menu-scroll">
+
+        <!--- Sidemenu -->
+        <div id="sidebar-menu">
+            <!-- Left Menu Start -->
+            <ul class="metismenu list-unstyled" id="side-menu">              
+
+                <li>
+                    <a class="@Html.IsActive("dashboard", "Index")" asp-area="" asp-controller="dashboard" asp-action="Index">
+                        <i class="uil-home-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                 <li>
+                    <a class="@Html.IsActive("slider", "Index")" asp-area="" asp-controller="slider" asp-action="Index">
+                        <i class="uil-image-check"></i>
+                        <span>Slider</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("smtp", "Index")" asp-area="" asp-controller="smtp" asp-action="Index">
+                        <i class="uil-cog"></i>
+                        <span>Smtp</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("social", "Index")" asp-area="" asp-controller="social" asp-action="Index">
+                        <i class="uil-linkedin"></i>
+                        <span>Socials</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("newes", "Index")" asp-area="" asp-controller="newes" asp-action="Index">
+                        <i class="uil-newspaper"></i>
+                        <span>News</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("subscribe", "Index")" asp-area="" asp-controller="subscribe" asp-action="Index">
+                        <i class="uil-comment-alt-message"></i>
+                        <span>Subscribe</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("contacts", "Index")" asp-area="" asp-controller="contacts" asp-action="Index">
+                        <i class="uil-comment-alt-message"></i>
+                        <span>Contact us</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("scholarshipes", "Index")"  asp-area="" asp-controller="scholarshipes" asp-action="Index">
+                        <i class="uil-comment-alt-message"></i>
+                        <span>Scholarships</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("careeres", "Index")" asp-area="" asp-controller="careeres" asp-action="Index">
+                        <i class="uil-comment-alt-message"></i>
+                        <span>Careers</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("supports", "Index")" asp-area="" asp-controller="supports" asp-action="Index">
+                        <i class="uil-outgoing-call"></i>
+                        <span>Supports</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Sidebar -->
+    </div>
+</div>

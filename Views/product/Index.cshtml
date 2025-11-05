@@ -1,0 +1,427 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using Triumph.TagHelpers
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetSupportUrl()
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var validurl = Webconfig.Where(x => x.Item == "Support_Url").FirstOrDefault();
+        string returndata = "";
+        if (validurl != null)
+        {
+            returndata = validurl.Content;
+        }
+        return returndata;
+    }
+}
+
+
+<title>Triumph Analytics</title>
+<meta name="description" content="">
+<section>
+    <div class="bg_gradient">
+        <header class="bg-white">
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark">
+                <div class="container">
+                    <a class="navbar-brand pt-0"  asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/trans_logo.png" style="height:60px"></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item ">
+                                <a class="nav-link text-dark @Html.IsActive("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">@await GetString("Home")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive(" service", "Index" )" asp-area="" asp-controller="service" asp-action="Index">@await GetString("services")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("product", "Index")" asp-area="" asp-controller="product" asp-action="Index">@await GetString("products")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("news", "Index")" asp-area="" asp-controller="news" asp-action="Index">@await GetString("News")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("careers", "Index")" asp-area="" asp-controller="careers" asp-action="Index">@await GetString("Careers")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("about", "Index")" asp-area="" asp-controller="about" asp-action="Index">@await GetString("About")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("scholarships", "Index")" asp-area="" asp-controller="scholarships" asp-action="Index">@await GetString("Scholarships")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark @Html.IsActive("contact", "Index")" asp-area="" asp-controller="contact" asp-action="Index">@await GetString("Contact Us")</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" target="_blank" href="@await GetSupportUrl()">@await GetString("Supports")</a>
+                            </li> 
+                        </ul>
+                    </div>
+                    <a class="btn btn-primary round" asp-controller="contact" asp-action="Index">Get Access <i class="fa fa-long-arrow-right custom-icon"></i></a>
+                </div>
+            </nav>
+        </header>
+    </div>
+</section>
+
+<section>
+    <div class="container-fluid mt-3">
+        <div class="introduce_bg px-3 round-25">
+            <div class="container pt-5">
+                <div class="row pt-5">
+                    <div class="offset-md-1 col-md-10 mb-3">
+                        <h2 class="text-center font-700 text-white">Introducing <span class="text-warning">NewLoanz</span>: Purpose-Bulit Loan Mangement For Forward-Thinking Lenders</h2>
+                    </div>
+                    <div class="col-md-12  mb-3">
+                        <p class="text-white text-center">Designed for Banks, Crdit Unions & MFIs Ready to Modernize, Control Risk, and Grow</p>
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <a class="btn btn-primary text-center round" asp-controller="contact" asp-action="Index">Start a Project <i class="fa fa-long-arrow-right custom-icon"></i></a>
+                    </div>
+                    <div class="col-md-12">
+                        <img src="./img/introduce.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h2 class="text-center font-700">What Makes NewLoanz Different?</h2>
+            </div>
+            <div class="offset-md-2 col-md-8">
+                <p class="text-center">Unlike most competitors, NewLoanz delivers a true end-to-end solution out-of-the box – without high license fees or fragmented modules. Our modular SaaS pricing keeps costs transparent and scalable, with all plans designed to cover infrastructure and deliver value from day one.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mt-4">
+                <img src="./img/adaptability.png" alt="" class="img-fluid">
+                <h5 class="font-600 my-3">Built for Adaptability</h5>
+                <p>We don’t force your team into rigid processes. NewLoanz mirrors your workflows and policies—with flexible configuration for products, rules, interest types, and approval logic. </p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./img/decision.png" alt="" class="img-fluid">
+                <h5 class="font-600 my-3">Designed for Decision-Makers</h5>
+                <p>From boardroom to branch, everyone gets visibility. Dashboards, audit trails, and real-time analytics make risk visible and performance measurable—no black boxes. </p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./img/lifecycle.png" alt="" class="img-fluid">
+                <h5 class="font-600 my-3">Full Lifecycle, Seamlessly Integrated</h5>
+                <p>Unlike plug-ins or partial tools, NewLoanz supports the entire credit lifecycle: from leads to origination, underwriting, disbursement, monitoring, collections, and closure—under one platform.</p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./img/compliance.png" alt="" class="img-fluid">
+                <h5 class="font-600 my-3">Compliance First </h5>
+                <p>We embed control and compliance at every step. Approval matrices, role based access, and documented workflows ensure operational and regulatory confidence. </p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./img/partner.png" alt="" class="img-fluid">
+                <h5 class="font-600 my-3">Not Just Software—A Strategic Partner </h5>
+                <p>We don’t just sell you a license. We work with your team to ensure implementation aligns with your business model, policies, and infrastructure. </p>
+                <p>NewLoanz is designed by business development professionals with decades of experience – not just developers!</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h2 class="text-center font-700">Modular Capabilities, Fully Integrated </h2>
+            </div>
+            <div class="offset-md-2 col-md-8">
+                <p class="text-center">NewLoanz is a modular, end-to-end credit management system engineered to adapt to your operations—not the other way around. Built by business professionals, for lending professionals, it delivers real-world flexibility with the compliance, control, and depth your institution demands. </p>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Sales & Leads</h3>
+                        <p>Capture and convert inquiries with CRM tools and automation.</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Origination</h3>
+                        <p>Streamline applications with configurable workflows and validations.</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Underwriting</h3>
+                        <p>Automate credit scoring and decisions, while keeping human judgment where needed. </p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Disbursement</h3>
+                        <p>Control loan payout with rule-based approvals and condition checks.</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Servicing</h3>
+                        <p>Monitor repayment performance and trigger alerts for risk or delinquency.</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Collections</h3>
+                        <p>Maximize recovery with structured dunning, follow-ups, and legal tracking.</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row my-5">
+            <div class="offset-md-1 col-md-10">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-5">
+                        <h3>Offboarding</h3>
+                        <p>Manage smooth loan closures with settlement, clearance, and documentation</p>
+                        <button class="btn btn-primary round">Request a Walkthrough</button>
+                    </div>
+                    <div class="col-md-7">
+                        <img src="./img/sales.png" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10 feature_box">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h2 class="font-700 text-center">Supporting Features that Power Performance</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mt-4">
+                <img src="./icon/setting.png">
+                <h5 class="font-600 my-3">Custom Product Setup</h5>
+                <p>Define repayment frequencies, interest models, penalties, and more</p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./icon/reporting.png">
+                <h5 class="font-600 my-3">Regulatory-Ready Reporting</h5>
+                <p>Build, schedule, and export reports on demand</p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./icon/third-party.png">
+                <h5 class="font-600 my-3">Third-Party Integrations</h5>
+                <p>Connect to your core system, credit bureau, KYC, and payments</p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./icon/controls.png">
+                <h5 class="font-600 my-3">Settings & Controls</h5>
+                <p>Empower admins to adjust features, workflows, roles, and thresholds</p>
+            </div>
+            <div class="col-md-4 mt-4">
+                <img src="./icon/security.png">
+                <h5 class="font-600 my-3">Security & Audit Trails</h5>
+                <p>Ensure accountability and visibility at every interaction</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h2 class="font-700">Is NewLoanz Right for You? </h2>
+                <p>It’s ideal for institutions that: </p>
+                <div>
+                    <ul class="ideal_ul">
+                        <li>Want to consolidate multiple manual or disconnected systems</li>
+                        <li>Need full visibility into loan performance and team productivity </li>
+                        <li>Must enforce risk controls without sacrificing flexibility </li>
+                        <li>Serve diverse customer bases with multiple loan products</li>
+                        <li>Want a trusted technology partner—not a generic vendor</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="col-md-5">
+                <img src="./img/newlonaz.png" alt="" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10 dark_bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-4">
+                <p class="font-600 text-center text-blue">What’s being said about NewLoanz</p>
+            </div>
+            <div class="offset-md-1 col-md-10 ">
+                <h5 class="text-center font-italic mb-5 font-600 text-white">
+                    “NewLoanz gave us the control we needed without the rigidity of other systems. We
+                    finally feel in command of our credit operations.”
+                </h5>
+                <h5 class="text-center font-italic font-600 text-white">
+                    “Other platforms talked about flexibility. NewLoanz delivered it. And they listened to
+                    how we actually lend.”
+                </h5>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-10">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="font-700">Modular SaaS Plans Available </h2>
+            </div>
+        </div>
+        <div class="row match-height">
+            <div class="col-md-4 mt-4">
+                <div class="card box-shadow border-size-0">
+                    <div class="card-body p-4">
+                        <h4 class="font-600 my-3">Starter Plan</h4>
+                        <hr>
+                        <p class="">Serving Only</p>
+                        <ul class="plan_ul">
+                            <li>Ideal for: Institutions with existing origination systems</li>
+                            <li>Includes: Servicing, Monitoring, Basic Reports</li>
+                        </ul>
+                        <a asp-controller="contact" asp-action="Index" class="btn btn-outline-dark btn-block round mt-5">Contact for monthly pricing</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card box-shadow border-size-0">
+                    <div class="card-body p-4">
+                        <h4 class="font-600 my-3">Core Plan</h4>
+                        <hr>
+                        <p class="">Origination to Servicing</p>
+                        <ul class="plan_ul">
+                            <li>Ideal for: Institutions with no origination systems and working manually or paper-based</li>
+                            <li>Includes: Origination, Underwriting, Disbursement, Monitoring and Collections</li>
+                            <li>Optional add-ons: Offboarding, Custom Reports, Integrations</li>
+                        </ul>
+                        <a asp-controller="contact" asp-action="Index" class="btn btn-outline-dark btn-block round mt-5">Contact for monthly pricing</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card box-shadow border-size-0">
+                    <div class="card-body p-4">
+                        <div>
+                            <h4 class="font-600 my-3">Enterprise Plan <span class="badge badge-primary rounded-pill">Popular</span></h4>
+                        </div>
+                        <hr>
+                        <p class="">Full Lifecycle + Add-ons</p>
+                        <ul class="plan_ul">
+                            <li>Ideal for: Institutions needing API access, bureau/KYC, and workflow tailoring</li>
+                            <li>Includes: Everything in Core + Leads + Advance Analytics</li>
+                        </ul>
+                        <a asp-controller="contact" asp-action="Index" class="btn btn-outline-dark btn-block round mt-5">Contact for monthly pricing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="dark_bg py-10">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="font-700 text-white">Let’s Talk </h2>
+                <p class="text-white">
+                    Custom integrations and workflows don’t scare us. They excite us. Let’s explore what
+                    your institution needs—and how NewLoanz can deliver it.
+                </p>
+            </div>
+            <div class="col-md-12">
+                <button type="button" class="btn btn-primary round mr-2">Schedule a Call</button>
+                <button type="button" class="btn btn-outline-primary round">Download the Brochure</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mt-5 dark_light_bg">
+                    <div class="card-body p-3">
+                        <img src="./icon/circle_check.png" width="32" height="32" alt="">
+                        <p class="text-white mt-3 mb-0">SaaS subscription + implementation services</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mt-5 dark_light_bg">
+                    <div class="card-body p-3">
+                        <img src="./icon/circle_check.png" width="32" height="32" alt="">
+                        <p class="text-white mt-3 mb-0">Tiered pricing based on users and modules</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mt-5 dark_light_bg">
+                    <div class="card-body p-3">
+                        <img src="./icon/circle_check.png" width="32" height="32" alt="">
+                        <p class="text-white mt-3 mb-0">Optional integrations and support packages</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

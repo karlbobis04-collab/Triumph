@@ -1,0 +1,161 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Scholarships";
+}
+    <section class="breadcumb-area">
+        <div class="breadcumb-content">
+            <div class="container py-10">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-md-12 py-10 mt-5">
+                        <h2 class="text-white text-center">@await GetString("Scholarships")</h2>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container-fluid px-0">
+        <main role="main">
+            <section class="py-10">
+                <div class="container">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-md-5 my-2" data-aos="fade-down">
+                            <img src="~/img/group_bb.png" class="img-fluid">
+                        </div>
+                        <div class="col-md-7 my-2" data-aos="fade-left">
+                            <h1>
+                                @await GetString("Access Scholarships")
+                            </h1>
+                            <div>
+                                <p class="mt-4">
+                                    Triumph Project Consulting invests in future leaders. This scholarship programme is geared towards secondary school students graduating from the Ellerslie School and Springer Memorial School in Barbados.
+                                </p>
+                                <p>Two (2) annual scholarships (one per school) are on offer, each in the amount of BB$1,000 and is targeting students who are most talented and economically deserving.</p>
+                                <p>Students must at minimum be accepted in a two-year college programme and interested in entrepreneurship and pursuing a career in business to qualify. In applying applicants must complete all sections of the application
+                                    to be considered.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="about_us">
+                <div class="bg_grey">
+                    <div class="container py-10">
+                        <div class="row">
+                            <div class="offset-md-2 col-md-8 py-2 text-center">
+                                <h1>
+                                    @await GetString("annual scholarships")
+                                </h1>
+                                <div>
+                                    <p class="mt-4">
+                                       @await GetString("Students must at minimum be accepted") 
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row mt-5">
+                            <div class="offset-md-2 col-md-8">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("first name")</label>
+                                            <input type="text" placeholder="enter First Name" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("last name")</label>
+                                            <input type="text" placeholder="enter Last Name" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("School/college/university")</label>
+                                            <input type="text" placeholder="enter School/College/University" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("email address")</label>
+                                            <input type="email" placeholder="Enter Email Address" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("phone number")</label>
+                                            <input type="text" placeholder="enter Phone Number" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("programme/discipline")</label>
+                                            <input type="text" placeholder="enter programme/discipline" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("phone number")</label>
+                                            <input type="text" placeholder="enter Phone Number" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("subject")</label>
+                                            <input type="text" placeholder="enter Subject" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("entrance date")</label>
+                                            <input type="text" placeholder="enter entrance date" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("expected graduation date")</label>
+                                            <input type="text" placeholder="enter expected graduation date" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("Age")</label>
+                                            <input type="text" placeholder="enter age" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="">@await GetString("Gender")</label>
+                                            <input type="text" placeholder="enter Gender" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-5">
+                                    <div class="col-md-12 text-center">
+                                        <button class="btn btn-primary btn_custom" type="button">@await GetString("Apply Online Now")
+                                        <i class="fa fa-custom fa-long-arrow-right"></i>
+                                    </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
